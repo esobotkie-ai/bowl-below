@@ -1,0 +1,264 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cycle 2 Bracket Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: lane-strip header banner (brand match with the season poster/hub),
+     a quick-facts strip, a seeded standings table styled like a scoresheet,
+     then a bracket grid of Round of 12 matchup cards with a vs divider.
+     Committed single-theme: Bowl Below's own black-and-orange house colors,
+     same in light or dark system mode -- this is a fixed brand look, not a
+     light/dark-adaptive palette. */
+  :root {
+    --bg: #040302;
+    --surface: #170f08;
+    --surface-2: #211609;
+    --fg: #ffc79a;
+    --muted: #c97a30;
+    --accent: #ff6a00;
+    --accent-fg: #0a0502;
+    --accent2: #ffb366;
+    --border: rgba(255,138,26,0.22);
+    --border-soft: rgba(255,138,26,0.1);
+    color-scheme: dark;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding-inline: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Work Sans', 'Segoe UI', Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { font-family: 'Oswald', 'Segoe UI', Arial, sans-serif; text-wrap: balance; margin: 0; }
+  .mono, td.num, .pscore, .gscore { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .lane-strip {
+    height: 10px;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 40px, color-mix(in srgb, var(--accent) 70%, #000) 40px 42px);
+    opacity: 0.9;
+  }
+
+  .backlinks { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:20px; font-size:13.5px; font-weight:600; }
+  .backlinks a { color: var(--accent2); text-decoration:none; }
+  .backlinks a:hover { text-decoration:underline; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 30px max(16px, env(safe-area-inset-left, 0px)) 56px max(16px, env(safe-area-inset-right, 0px)); }
+
+  .eyebrow {
+    display: inline-block;
+    letter-spacing: 2.5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    color: var(--muted);
+    max-width: 62ch;
+    margin: 0 0 26px;
+    font-size: 15.5px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .fact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    min-width: 0;
+  }
+  .fact .fnum { font-size: 19px; font-weight: 700; color: var(--accent); font-family: 'IBM Plex Mono', monospace; }
+  .fact .flabel { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  section { margin-bottom: 38px; scroll-margin-top: 20px; }
+  section h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  section .sdesc { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; max-width: 68ch; }
+
+  .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table.standings { width: 100%; min-width: 580px; border-collapse: collapse; background: var(--surface); }
+  table.standings th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    padding: 11px 12px 9px;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+    background: var(--surface);
+  }
+  table.standings td {
+    padding: 10px 12px;
+    font-size: 13.5px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  table.standings td.seed {
+    font-weight: 700;
+    width: 34px;
+    color: var(--muted);
+  }
+  table.standings td.name { font-weight: 600; }
+  table.standings td.total { font-weight: 700; color: var(--accent); }
+  table.standings tr.tie td { background: color-mix(in srgb, var(--accent2) 8%, transparent); }
+  .tie-flag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid color-mix(in srgb, var(--accent2) 55%, transparent);
+    border-radius: 999px;
+    padding: 2px 7px;
+    margin-left: 7px;
+  }
+
+  .note {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  .note b { color: var(--fg); }
+
+  .matchups { display: flex; flex-direction: column; gap: 9px; }
+  .matchup {
+    display: grid;
+    grid-template-columns: 1fr 42px 1fr;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .player { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .player.right { flex-direction: row-reverse; text-align: right; }
+  .seedcircle {
+    flex-shrink: 0;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pname { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pscore { font-size: 11px; color: var(--muted); }
+  .vs { text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; color: var(--accent); }
+
+  .match-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer b { color: var(--fg); }
+
+  @media (max-width: 480px) {
+    .matchup { grid-template-columns: 1fr 32px 1fr; padding: 10px; }
+    .pname { font-size: 13px; }
+    table.standings td, table.standings th { padding: 9px 9px; }
+  }
+</style>
+
+<div class="lane-strip"></div>
+<div class="wrap">
+
+  <div class="backlinks"><a href="results.html">&larr; All youth results</a><a href="index.html">Bowl Below home</a></div>
+
+  <span class="eyebrow">Bowl Below Junior Bowling Program</span>
+  <h1>Cycle 2 <span>Qualifying Results</span></h1>
+  <p class="subtitle">Sunday, December 6, 2026 — twelve bowlers, four games, 90% handicap. Final standings set the seeding for the Round of 12 bracket below, bowled next Sunday.</p>
+
+  <div class="facts">
+    <div class="fact"><div class="fnum">12</div><div class="flabel">bowlers</div></div>
+    <div class="fact"><div class="fnum">4</div><div class="flabel">games each</div></div>
+    <div class="fact"><div class="fnum">953</div><div class="flabel">top total (Katie)</div></div>
+    <div class="fact"><div class="fnum">Dec 13</div><div class="flabel">Round of 12 &amp; 6</div></div>
+  </div>
+
+  <section id="qualifying">
+    <h2>Qualifying standings</h2>
+    <p class="sdesc">Seeded by total pinfall with handicap. JD = John/Jane Doe score (absent bowler, scored as their entering average minus 10, handicap included).</p>
+    <div class="table-scroll">
+      <table class="standings">
+        <tr><th>Seed</th><th>Bowler</th><th>Avg</th><th>G1</th><th>G2</th><th>G3</th><th>G4</th><th>Total&nbsp;(Hcp)</th></tr>
+        <tr><td class="seed mono">1</td><td class="name">Katie</td><td class="mono">110</td><td class="mono">137</td><td class="mono">153</td><td class="mono">168</td><td class="mono">135</td><td class="total mono">953</td></tr>
+        <tr><td class="seed mono">2</td><td class="name">Brayden</td><td class="mono">171</td><td class="mono">172</td><td class="mono">227</td><td class="mono">163</td><td class="mono">211</td><td class="total mono">913</td></tr>
+        <tr><td class="seed mono">3</td><td class="name">Luca</td><td class="mono">97</td><td class="mono">147</td><td class="mono">116</td><td class="mono">92</td><td class="mono">126</td><td class="total mono">889</td></tr>
+        <tr><td class="seed mono">4</td><td class="name">Levi</td><td class="mono">115</td><td class="mono">163</td><td class="mono">109</td><td class="mono">144</td><td class="mono">125</td><td class="total mono">885</td></tr>
+        <tr><td class="seed mono">5</td><td class="name">Makaela</td><td class="mono">181</td><td class="mono">194</td><td class="mono">191</td><td class="mono">223</td><td class="mono">169</td><td class="total mono">881</td></tr>
+        <tr><td class="seed mono">6</td><td class="name">Zach</td><td class="mono">109</td><td class="mono">104</td><td class="mono">123</td><td class="mono">158</td><td class="mono">124</td><td class="total mono">873</td></tr>
+        <tr><td class="seed mono">7</td><td class="name">Lucas</td><td class="mono">99</td><td class="mono">122</td><td class="mono">100</td><td class="mono">105</td><td class="mono">123</td><td class="total mono">850</td></tr>
+        <tr><td class="seed mono">8</td><td class="name">Chase</td><td class="mono">195</td><td class="mono">216</td><td class="mono">244</td><td class="mono">183</td><td class="mono">148</td><td class="total mono">847</td></tr>
+        <tr><td class="seed mono">9</td><td class="name">Ocean</td><td class="mono">132</td><td class="mono">114</td><td class="mono">121</td><td class="mono">128</td><td class="mono">179</td><td class="total mono">822</td></tr>
+        <tr><td class="seed mono">10</td><td class="name">Caleb</td><td class="mono">128</td><td class="mono">111</td><td class="mono">127</td><td class="mono">101</td><td class="mono">151</td><td class="total mono">786</td></tr>
+        <tr class="tie"><td class="seed mono">11</td><td class="name">Austin<span class="tie-flag">Tie&nbsp;break</span></td><td class="mono">169</td><td class="mono">JD</td><td class="mono">JD</td><td class="mono">JD</td><td class="mono">JD</td><td class="total mono">784</td></tr>
+        <tr class="tie"><td class="seed mono">12</td><td class="name">Clair<span class="tie-flag">Tie&nbsp;break</span></td><td class="mono">168</td><td class="mono">JD</td><td class="mono">JD</td><td class="mono">JD</td><td class="mono">JD</td><td class="total mono">784</td></tr>
+      </table>
+    </div>
+    <div class="note">Austin and Clair both landed on <b>784</b> — an exact tie for seed 11. Both sat out this week (JD scores), so there was no game from today to break it with; the tie was settled by <b>higher entering average</b>, which put Austin (169) ahead of Clair (168).</div>
+  </section>
+
+  <section id="matchups">
+    <h2>Round of 12 — Sunday, December 13</h2>
+    <p class="sdesc">Top seed draws the bottom seed, all the way down the bracket. Each match: 2 games, total pinfall with handicap.</p>
+    <div class="matchups">
+      <div class="matchup"><div class="player"><div class="seedcircle">1</div><div><div class="pname">Katie</div><div class="pscore">953 w/ hdcp</div></div></div><div class="vs">VS</div><div class="player right"><div><div class="pname">Clair</div><div class="pscore">784 w/ hdcp</div></div><div class="seedcircle">12</div></div></div>
+      <div class="matchup"><div class="player"><div class="seedcircle">2</div><div><div class="pname">Brayden</div><div class="pscore">913 w/ hdcp</div></div></div><div class="vs">VS</div><div class="player right"><div><div class="pname">Austin</div><div class="pscore">784 w/ hdcp</div></div><div class="seedcircle">11</div></div></div>
+      <div class="matchup"><div class="player"><div class="seedcircle">3</div><div><div class="pname">Luca</div><div class="pscore">889 w/ hdcp</div></div></div><div class="vs">VS</div><div class="player right"><div><div class="pname">Caleb</div><div class="pscore">786 w/ hdcp</div></div><div class="seedcircle">10</div></div></div>
+      <div class="matchup"><div class="player"><div class="seedcircle">4</div><div><div class="pname">Levi</div><div class="pscore">885 w/ hdcp</div></div></div><div class="vs">VS</div><div class="player right"><div><div class="pname">Ocean</div><div class="pscore">822 w/ hdcp</div></div><div class="seedcircle">9</div></div></div>
+      <div class="matchup"><div class="player"><div class="seedcircle">5</div><div><div class="pname">Makaela</div><div class="pscore">881 w/ hdcp</div></div></div><div class="vs">VS</div><div class="player right"><div><div class="pname">Chase</div><div class="pscore">847 w/ hdcp</div></div><div class="seedcircle">8</div></div></div>
+      <div class="matchup"><div class="player"><div class="seedcircle">6</div><div><div class="pname">Zach</div><div class="pscore">873 w/ hdcp</div></div></div><div class="vs">VS</div><div class="player right"><div><div class="pname">Lucas</div><div class="pscore">850 w/ hdcp</div></div><div class="seedcircle">7</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Bowl Below Junior Bowling Program</b> &middot; Cycle 2 of 4 &middot; Round of 6 follows the same Sunday
+  </footer>
+</div>
