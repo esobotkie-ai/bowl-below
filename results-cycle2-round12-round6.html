@@ -1,0 +1,320 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Round of 12 &amp; Round of 6 Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Same Bowl Below black/orange brand system as the Qualifying results page.
+     Committed single-theme (no light/dark adaptive palette). */
+  :root {
+    --bg: #040302;
+    --surface: #170f08;
+    --surface-2: #211609;
+    --fg: #ffc79a;
+    --muted: #c97a30;
+    --accent: #ff6a00;
+    --accent-fg: #0a0502;
+    --accent2: #ffb366;
+    --border: rgba(255,138,26,0.22);
+    --border-soft: rgba(255,138,26,0.1);
+    color-scheme: dark;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding-inline: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Work Sans', 'Segoe UI', Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { font-family: 'Oswald', 'Segoe UI', Arial, sans-serif; text-wrap: balance; margin: 0; }
+  .mono, .pscore, .gscore { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .lane-strip {
+    height: 10px;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 40px, color-mix(in srgb, var(--accent) 70%, #000) 40px 42px);
+    opacity: 0.9;
+  }
+
+  .backlinks { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:20px; font-size:13.5px; font-weight:600; }
+  .backlinks a { color: var(--accent2); text-decoration:none; }
+  .backlinks a:hover { text-decoration:underline; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 30px max(16px, env(safe-area-inset-left, 0px)) 56px max(16px, env(safe-area-inset-right, 0px)); }
+
+  .eyebrow {
+    display: inline-block;
+    letter-spacing: 2.5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    color: var(--muted);
+    max-width: 62ch;
+    margin: 0 0 26px;
+    font-size: 15.5px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .fact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    min-width: 0;
+  }
+  .fact .fnum { font-size: 19px; font-weight: 700; color: var(--accent); font-family: 'IBM Plex Mono', monospace; }
+  .fact .flabel { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  section { margin-bottom: 38px; scroll-margin-top: 20px; }
+  section h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  section .sdesc { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; max-width: 68ch; }
+
+  .note {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  .note b { color: var(--fg); }
+
+  .matchups { display: flex; flex-direction: column; gap: 9px; }
+  .matchup {
+    display: grid;
+    grid-template-columns: 1fr 42px 1fr;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    position: relative;
+  }
+  .matchup.bye { grid-template-columns: 1fr; }
+  .match-num {
+    position: absolute;
+    top: -9px; left: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+  .player { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .player.right { flex-direction: row-reverse; text-align: right; }
+  .seedcircle {
+    flex-shrink: 0;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .player.winner .seedcircle {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .pname { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); opacity: 0.75; }
+  .player.winner .pname { color: var(--accent); opacity: 1; }
+  .pscore { font-size: 11px; color: var(--muted); }
+  .player.winner .pscore { color: var(--accent2); }
+  .vs { text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; color: var(--muted); }
+  .win-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--accent-fg);
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .player.right .win-badge { margin-left: 0; margin-right: 6px; }
+
+  .bye-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bye-card .seedcircle { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .bye-card .pname { color: var(--accent); opacity: 1; font-size: 16px; }
+  .bye-label { font-size: 12px; color: var(--muted); }
+
+  .match-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+    margin-top: 4px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer b { color: var(--fg); }
+
+  @media (max-width: 480px) {
+    .matchup { grid-template-columns: 1fr 32px 1fr; padding: 10px; }
+    .pname { font-size: 13px; }
+  }
+</style>
+
+<div class="lane-strip"></div>
+<div class="wrap">
+
+  <div class="backlinks"><a href="results.html">&larr; All youth results</a><a href="index.html">Bowl Below home</a></div>
+
+  <span class="eyebrow">Bowl Below Junior Bowling Program</span>
+  <h1>Round of 12 &amp; <span>Round of 6</span></h1>
+  <p class="subtitle">Sunday, December 13, 2026 — Cycle 2's single-elimination doubleheader. Round of 12 winners moved straight into the Round of 6 the same night. Each match: 2 games, total pinfall with handicap.</p>
+
+  <div class="facts">
+    <div class="fact"><div class="fnum">6</div><div class="flabel">Round of 12 matches</div></div>
+    <div class="fact"><div class="fnum">3</div><div class="flabel">Round of 6 matches</div></div>
+    <div class="fact"><div class="fnum">474</div><div class="flabel">top match total (Lucas)</div></div>
+    <div class="fact"><div class="fnum">3</div><div class="flabel">bowlers remain</div></div>
+  </div>
+
+  <section id="round12">
+    <h2>Round of 12 results</h2>
+    <p class="sdesc">Top seed drew the bottom seed, all the way down the bracket.</p>
+    <div class="matchups">
+      <div class="matchup">
+        <span class="match-num">Match 1</span>
+        <div class="player winner"><div class="seedcircle">1</div><div><div class="pname">Katie<span class="win-badge">W</span></div><div class="pscore">392 w/ hcp</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right"><div><div class="pname">Clair</div><div class="pscore">392 w/ hcp (JD)</div></div><div class="seedcircle">12</div></div>
+      </div>
+      <div class="matchup">
+        <span class="match-num">Match 2</span>
+        <div class="player winner"><div class="seedcircle">2</div><div><div class="pname">Brayden<span class="win-badge">W</span></div><div class="pscore">423 w/ hcp</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right"><div><div class="pname">Austin</div><div class="pscore">392 w/ hcp (JD)</div></div><div class="seedcircle">11</div></div>
+      </div>
+      <div class="matchup">
+        <span class="match-num">Match 3</span>
+        <div class="player"><div class="seedcircle">3</div><div><div class="pname">Luca</div><div class="pscore">397 w/ hcp</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right winner"><div><div class="pname">Caleb<span class="win-badge">W</span></div><div class="pscore">409 w/ hcp</div></div><div class="seedcircle">10</div></div>
+      </div>
+      <div class="matchup">
+        <span class="match-num">Match 4</span>
+        <div class="player winner"><div class="seedcircle">4</div><div><div class="pname">Levi<span class="win-badge">W</span></div><div class="pscore">450 w/ hcp</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right"><div><div class="pname">Ocean</div><div class="pscore">419 w/ hcp</div></div><div class="seedcircle">9</div></div>
+      </div>
+      <div class="matchup">
+        <span class="match-num">Match 5</span>
+        <div class="player"><div class="seedcircle">5</div><div><div class="pname">Makaela</div><div class="pscore">396 w/ hcp (JD)</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right winner"><div><div class="pname">Chase<span class="win-badge">W</span></div><div class="pscore">398 w/ hcp</div></div><div class="seedcircle">8</div></div>
+      </div>
+      <div class="matchup">
+        <span class="match-num">Match 6</span>
+        <div class="player"><div class="seedcircle">6</div><div><div class="pname">Zach</div><div class="pscore">347 w/ hcp</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right winner"><div><div class="pname">Lucas<span class="win-badge">W</span></div><div class="pscore">474 w/ hcp</div></div><div class="seedcircle">7</div></div>
+      </div>
+    </div>
+    <div class="note">Match 1 landed on an exact <b>392–392</b> tie — Clair sat out (JD score) while Katie bowled for real, so the tie went to Katie, the bowler who actually showed up.</div>
+  </section>
+
+  <section id="round6">
+    <h2>Round of 6 results</h2>
+    <p class="sdesc">Winners re-paired the same night: best remaining seed vs. worst remaining seed.</p>
+    <div class="matchups">
+      <div class="matchup">
+        <span class="match-num">Match 1</span>
+        <div class="player winner"><div class="seedcircle">1</div><div><div class="pname">Katie<span class="win-badge">W</span></div><div class="pscore">441 w/ hcp</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right"><div><div class="pname">Brayden</div><div class="pscore">408 w/ hcp</div></div><div class="seedcircle">2</div></div>
+      </div>
+      <div class="matchup">
+        <span class="match-num">Match 2</span>
+        <div class="player winner"><div class="seedcircle">4</div><div><div class="pname">Levi<span class="win-badge">W</span></div><div class="pscore">420 w/ hcp</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right"><div><div class="pname">Caleb</div><div class="pscore">376 w/ hcp</div></div><div class="seedcircle">10</div></div>
+      </div>
+      <div class="matchup">
+        <span class="match-num">Match 3</span>
+        <div class="player winner"><div class="seedcircle">7</div><div><div class="pname">Lucas<span class="win-badge">W</span></div><div class="pscore">451 w/ hcp</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right"><div><div class="pname">Chase</div><div class="pscore">400 w/ hcp</div></div><div class="seedcircle">8</div></div>
+      </div>
+    </div>
+    <div class="note">Katie, Levi, and Lucas move on to the Semifinal.</div>
+  </section>
+
+  <section id="semifinal">
+    <h2>Semifinal — up next</h2>
+    <p class="sdesc">Best remaining seed gets the bye straight to the Final.</p>
+    <div class="bye-card">
+      <div class="seedcircle">1</div>
+      <div><div class="pname">Katie</div><div class="bye-label">Bye — advances directly to the Final</div></div>
+    </div>
+    <div class="match-label">Live match</div>
+    <div class="matchups">
+      <div class="matchup">
+        <div class="player"><div class="seedcircle">4</div><div><div class="pname">Levi</div><div class="pscore">not yet bowled</div></div></div>
+        <div class="vs">VS</div>
+        <div class="player right"><div><div class="pname">Lucas</div><div class="pscore">not yet bowled</div></div><div class="seedcircle">7</div></div>
+      </div>
+    </div>
+    <div class="note">Katie's true seed is <b>1</b> (she won Match 1 of the Round of 12 on the tiebreak above), so she holds the best remaining seed and earns the bye — not Levi.</div>
+  </section>
+
+  <footer>
+    <b>Bowl Below Junior Bowling Program</b> &middot; Cycle 2 of 4 &middot; Semifinal &amp; Final next
+  </footer>
+</div>
