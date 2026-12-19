@@ -1,0 +1,243 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026&ndash;27 Season Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Same Bowl Below black/orange brand system as the results pages.
+     Committed single-theme (no light/dark adaptive palette). */
+  :root {
+    --bg: #040302;
+    --surface: #170f08;
+    --surface-2: #211609;
+    --fg: #ffc79a;
+    --muted: #c97a30;
+    --accent: #ff6a00;
+    --accent-fg: #0a0502;
+    --accent2: #ffb366;
+    --border: rgba(255,138,26,0.22);
+    --border-soft: rgba(255,138,26,0.1);
+    --done: #8a7a6a;
+    color-scheme: dark;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding-inline: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Work Sans', 'Segoe UI', Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { font-family: 'Oswald', 'Segoe UI', Arial, sans-serif; text-wrap: balance; margin: 0; }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .lane-strip {
+    height: 10px;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 40px, color-mix(in srgb, var(--accent) 70%, #000) 40px 42px);
+    opacity: 0.9;
+  }
+
+  .backlinks { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:20px; font-size:13.5px; font-weight:600; }
+  .backlinks a { color: var(--accent2); text-decoration:none; }
+  .backlinks a:hover { text-decoration:underline; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 30px max(16px, env(safe-area-inset-left, 0px)) 56px max(16px, env(safe-area-inset-right, 0px)); }
+
+  .eyebrow {
+    display: inline-block;
+    letter-spacing: 2.5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    color: var(--muted);
+    max-width: 66ch;
+    margin: 0 0 26px;
+    font-size: 15.5px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .fact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    min-width: 0;
+  }
+  .fact .fnum { font-size: 19px; font-weight: 700; color: var(--accent); font-family: 'IBM Plex Mono', monospace; }
+  .fact .flabel { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+  .banner .blabel {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .banner .bdetail { font-size: 14.5px; font-weight: 600; color: var(--fg); }
+  .banner .bdetail span { font-weight: 400; color: var(--muted); }
+
+  section { margin-bottom: 38px; scroll-margin-top: 20px; }
+  section h2 { font-size: 21px; font-weight: 600; margin-bottom: 4px; }
+  section .sdesc { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; max-width: 68ch; }
+
+  .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table.schedule { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--surface); }
+  table.schedule th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    padding: 11px 12px 9px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.schedule td {
+    padding: 11px 12px;
+    font-size: 13.5px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  table.schedule tr.cycle-start td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  table.schedule tr.done { opacity: 0.55; }
+  table.schedule tr.next td { background: color-mix(in srgb, var(--accent2) 12%, transparent); }
+  td.wk { font-weight: 700; color: var(--muted); width: 36px; }
+  td.date { font-weight: 700; white-space: nowrap; }
+  td.date .status {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  tr.done td.date .status { color: var(--done); }
+  tr.next td.date .status { color: var(--accent2); }
+  td.round { font-size: 13px; color: var(--fg); opacity: 0.9; }
+  td.round em { color: var(--muted); font-style: normal; font-size: 12px; }
+  .cycle-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 4px;
+  }
+
+  .note {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  .note b { color: var(--fg); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer b { color: var(--fg); }
+
+  @media (max-width: 480px) {
+    table.schedule td, table.schedule th { padding: 9px; }
+    td.round { font-size: 12px; }
+  }
+</style>
+
+<div class="lane-strip"></div>
+<div class="wrap">
+
+  <div class="backlinks"><a href="results.html">&larr; Youth results</a><a href="index.html">Bowl Below home</a></div>
+
+  <span class="eyebrow">Bowl Below Junior Bowling Program</span>
+  <h1>2026&ndash;27 <span>Season Schedule</span></h1>
+  <p class="subtitle">Twelve Sundays, 11:00&nbsp;AM starts &mdash; a mix of solo Qualifying sessions and two-round doubleheaders &mdash; built around the USA Tournament Schedule and our own lanes calendar so no league date collides with an MJBT, Flight Series, MBA event, or an in-house tournament.</p>
+
+  <div class="facts">
+    <div class="fact"><div class="fnum">12</div><div class="flabel">Sundays</div></div>
+    <div class="fact"><div class="fnum">4</div><div class="flabel">cycles</div></div>
+    <div class="fact"><div class="fnum">11:00</div><div class="flabel">AM start</div></div>
+    <div class="fact"><div class="fnum">90%</div><div class="flabel">handicap</div></div>
+  </div>
+
+  <div class="banner">
+    <div><div class="blabel">League sign-up</div><div class="bdetail">Sunday, September 13 &middot; 11:00 AM&ndash;1:00 PM <span>&middot; Bowl Below</span></div></div>
+  </div>
+
+  <section id="schedule">
+    <h2>Full schedule</h2>
+    <p class="sdesc">Gold rows mark the start of a new cycle &mdash; a solo, 4-game Qualifying session that sets the bracket seeding.</p>
+    <div class="table-scroll">
+      <table class="schedule">
+        <tr><th>Wk</th><th>Date</th><th>Round 1 (early match)</th><th>Round 2 (late match)</th></tr>
+
+        <tr class="cycle-start done"><td class="wk mono">1</td><td class="date">Sep 27, 2026<span class="status">Bowled</span></td><td class="round" colspan="2"><span class="cycle-tag">Cycle 1</span><br><em>Qualifying (12 bowlers) &mdash; solo session, 4 games</em></td></tr>
+        <tr class="done"><td class="wk mono">2</td><td class="date">Oct 4, 2026<span class="status">Bowled</span></td><td class="round">Cycle 1: Round of 12</td><td class="round">Cycle 1: Round of 6</td></tr>
+        <tr class="done"><td class="wk mono">3</td><td class="date">Oct 25, 2026<span class="status">Bowled</span></td><td class="round">Cycle 1: Semifinal <em>(top seed bye)</em></td><td class="round">Cycle 1: <b>Final</b> <em>(2-game total pinfall, champion crowned)</em> + others bowl for average</td></tr>
+
+        <tr class="cycle-start done"><td class="wk mono">4</td><td class="date">Dec 6, 2026<span class="status">Bowled</span></td><td class="round" colspan="2"><span class="cycle-tag">Cycle 2</span><br><em>Qualifying (12 bowlers) &mdash; solo session, 4 games</em></td></tr>
+        <tr class="done"><td class="wk mono">5</td><td class="date">Dec 13, 2026<span class="status">Bowled</span></td><td class="round">Cycle 2: Round of 12</td><td class="round">Cycle 2: Round of 6</td></tr>
+        <tr class="next"><td class="wk mono">6</td><td class="date">Jan 17, 2027<span class="status">Next up</span></td><td class="round">Cycle 2: Semifinal <em>(top seed bye)</em></td><td class="round">Cycle 2: <b>Final</b> <em>(2-game total pinfall, champion crowned)</em> + others bowl for average</td></tr>
+
+        <tr class="cycle-start"><td class="wk mono">7</td><td class="date">Jan 31, 2027</td><td class="round" colspan="2"><span class="cycle-tag">Cycle 3</span><br><em>Qualifying (12 bowlers) &mdash; solo session, 4 games</em></td></tr>
+        <tr><td class="wk mono">8</td><td class="date">Feb 28, 2027</td><td class="round">Cycle 3: Round of 12</td><td class="round">Cycle 3: Round of 6</td></tr>
+        <tr><td class="wk mono">9</td><td class="date">Mar 7, 2027</td><td class="round">Cycle 3: Semifinal <em>(top seed bye)</em></td><td class="round">Cycle 3: <b>Final</b> <em>(2-game total pinfall, champion crowned)</em> + others bowl for average</td></tr>
+
+        <tr class="cycle-start"><td class="wk mono">10</td><td class="date">Mar 28, 2027</td><td class="round" colspan="2"><span class="cycle-tag">Cycle 4</span><br><em>Qualifying (12 bowlers) &mdash; solo session, 4 games</em></td></tr>
+        <tr><td class="wk mono">11</td><td class="date">Apr 4, 2027</td><td class="round">Cycle 4: Round of 12</td><td class="round">Cycle 4: Round of 6</td></tr>
+        <tr><td class="wk mono">12</td><td class="date">Apr 11, 2027</td><td class="round">Cycle 4: Semifinal <em>(top seed bye)</em></td><td class="round">Cycle 4: <b>Final</b> <em>(2-game total pinfall, champion crowned)</em> + others bowl for average</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <b>Bowl Below Junior Bowling Program</b> &middot; running since 2007 &middot; all ages &amp; skill levels welcome
+  </footer>
+</div>
